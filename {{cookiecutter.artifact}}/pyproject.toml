@@ -77,6 +77,9 @@ quote-style = "double"
 indent-style = "space"
 docstring-code-format = true
 
+[tool.coverage.run]
+source = ["src"]
+
 [tool.uv]
 default-groups = "all"
 

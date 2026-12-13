@@ -17,6 +17,14 @@ def test_whenProjectIsGenerated_expectUvBuildBackend(generate: Generate) -> None
     assert data["build-system"]["build-backend"] == "uv_build"
 
 
+def test_whenProjectIsGenerated_expectCoverageSourceRendered(
+    generate: Generate,
+) -> None:
+    data = load(generate())
+
+    assert data["tool"]["coverage"]["run"]["source"] == ["src"]
+
+
 def test_whenPackagingIsDebian_expectPyinstallerInDebianGroup(
     generate: Generate,
 ) -> None:
